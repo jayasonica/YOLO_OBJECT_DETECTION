@@ -1,0 +1,6 @@
+.venv
+yolo11n.pt
+outputs
+.venv/*
+dataset/*
+runs/*
