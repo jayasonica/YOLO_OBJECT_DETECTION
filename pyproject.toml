@@ -1,0 +1,25 @@
+[project]
+name = "yolo-object-detection"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "heisenberg-meth", email = "nmdevi63@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pyyaml>=6.0.5",
+    "ruff>=0.17.8",
+    "scikit-learn>=1.10.0",
+    "streamlit>=1.69.0",
+    "ultralytics>=8.4.268",
+]
+
+[project.scripts]
+yolo-object-detection = "yolo_object_detection:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

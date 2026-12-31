@@ -1,5 +1,5 @@
-
 from pathlib import Path
+
 import torch
 import ultralytics
 from ultralytics import YOLO
@@ -9,7 +9,7 @@ def main():
 
     ROOT = Path(__file__).resolve().parents[1]
 
-    DATA_YAML = ROOT / "dataset" / "PPE" / "data.yaml"
+    DATA_YAML = ROOT / "dataset" / "data.yaml"
     RUNS = ROOT / "runs"
 
     print("========== YOLO11N TRAINING ==========")
@@ -45,7 +45,7 @@ def main():
         save=True,
         plots=True,
         verbose=True,
-        seed=42
+        seed=42,
     )
 
     print("\n========== TRAINING COMPLETED ==========")

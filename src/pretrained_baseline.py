@@ -1,14 +1,13 @@
-
-from pathlib import Path
 import time
-import cv2
+from pathlib import Path
+
 import torch
 import ultralytics
 from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parents[1]
 
-DATASET = ROOT / "dataset" / "PPE" / "test" / "images"
+DATASET = ROOT / "dataset" / "test" / "images"
 OUTPUT = ROOT / "outputs" / "pretrained_baseline"
 
 OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -27,10 +26,7 @@ print("\nLoading pretrained YOLO11n...")
 
 model = YOLO("yolo11n.pt")
 
-images = [
-    p for p in DATASET.iterdir()
-    if p.suffix.lower() in [".jpg", ".jpeg", ".png"]
-]
+images = [p for p in DATASET.iterdir() if p.suffix.lower() in [".jpg", ".jpeg", ".png"]]
 
 images = sorted(images)[:20]
 
@@ -40,7 +36,6 @@ if not images:
 latencies = []
 
 for index, image_path in enumerate(images):
-
     start = time.perf_counter()
 
     results = model.predict(
@@ -53,17 +48,14 @@ for index, image_path in enumerate(images):
         project=str(OUTPUT),
         name="predictions",
         exist_ok=True,
-        verbose=False
+        verbose=False,
     )
 
     elapsed = (time.perf_counter() - start) * 1000
 
     latencies.append(elapsed)
 
-    print(
-        f"{index + 1}. {image_path.name} | "
-        f"Latency: {elapsed:.2f} ms"
-    )
+    print(f"{index + 1}. {image_path.name} | Latency: {elapsed:.2f} ms")
 
     for result in results:
         for box in result.boxes:
@@ -71,9 +63,7 @@ for index, image_path in enumerate(images):
             confidence = float(box.conf[0])
             class_name = model.names[class_id]
 
-            print(
-                f"   {class_name}: {confidence:.3f}"
-            )
+            print(f"   {class_name}: {confidence:.3f}")
 
 average_latency = sum(latencies) / len(latencies)
 fps = 1000 / average_latency

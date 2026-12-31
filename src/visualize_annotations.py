@@ -1,9 +1,9 @@
-
-from pathlib import Path
 import random
+from pathlib import Path
+
 import cv2
-import yaml
 import matplotlib.pyplot as plt
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "dataset" / "PPE"
@@ -22,15 +22,13 @@ LABEL_DIR = DATASET / "train" / "labels"
 images = list(IMAGE_DIR.glob("*"))
 
 images = [
-    image for image in images
-    if image.suffix.lower() in [".jpg", ".jpeg", ".png"]
+    image for image in images if image.suffix.lower() in [".jpg", ".jpeg", ".png"]
 ]
 
 random.seed(42)
 samples = random.sample(images, min(6, len(images)))
 
 for index, image_path in enumerate(samples):
-
     label_path = LABEL_DIR / f"{image_path.stem}.txt"
 
     image = cv2.imread(str(image_path))
@@ -44,7 +42,6 @@ for index, image_path in enumerate(samples):
         annotations = file.readlines()
 
     for annotation in annotations:
-
         values = annotation.split()
 
         if len(values) != 5:
@@ -52,9 +49,7 @@ for index, image_path in enumerate(samples):
 
         class_id = int(values[0])
 
-        x_center, y_center, box_width, box_height = map(
-            float, values[1:]
-        )
+        x_center, y_center, box_width, box_height = map(float, values[1:])
 
         x_center *= width
         y_center *= height
@@ -68,13 +63,7 @@ for index, image_path in enumerate(samples):
 
         color = (0, 255, 0)
 
-        cv2.rectangle(
-            image,
-            (x1, y1),
-            (x2, y2),
-            color,
-            2
-        )
+        cv2.rectangle(image, (x1, y1), (x2, y2), color, 2)
 
         class_name = CLASSES[class_id]
 
@@ -85,7 +74,7 @@ for index, image_path in enumerate(samples):
             cv2.FONT_HERSHEY_SIMPLEX,
             0.6,
             color,
-            2
+            2,
         )
 
     output_path = OUTPUT / f"annotation_{index + 1}.jpg"

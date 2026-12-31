@@ -1,12 +1,11 @@
-
-from pathlib import Path
 from collections import Counter
-import yaml
-import cv2
+from pathlib import Path
+
 import matplotlib.pyplot as plt
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = ROOT / "dataset" / "PPE"
+DATASET = ROOT / "dataset"
 RESULTS = ROOT / "results"
 
 RESULTS.mkdir(exist_ok=True)
@@ -32,10 +31,7 @@ for split in splits:
     image_dir = DATASET / split / "images"
     label_dir = DATASET / split / "labels"
 
-    images = [
-        p for p in image_dir.iterdir()
-        if p.suffix.lower() in extensions
-    ]
+    images = [p for p in image_dir.iterdir() if p.suffix.lower() in extensions]
 
     labels = list(label_dir.glob("*.txt"))
 
@@ -76,9 +72,11 @@ for split in splits:
                 continue
 
             if (
-                class_id < 0 or class_id >= len(CLASSES)
+                class_id < 0
+                or class_id >= len(CLASSES)
                 or not all(0 <= v <= 1 for v in [x, y, w, h])
-                or w <= 0 or h <= 0
+                or w <= 0
+                or h <= 0
                 or x - w / 2 < 0
                 or y - h / 2 < 0
                 or x + w / 2 > 1

@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 6
+names: ['Helmet', 'Person', 'Safety_shoes', 'Vest', 'no-helmet', 'no-vest']
+
+roboflow:
+  workspace: newproject-zfayb
+  project: ppe-detection-exbpw
+  version: 3
+  license: MIT
+  url: https://universe.roboflow.com/newproject-zfayb/ppe-detection-exbpw/dataset/3

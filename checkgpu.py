@@ -1,6 +1,5 @@
-
-import torch
 import cv2
+import torch
 import ultralytics
 
 print("PyTorch Version:", torch.__version__)
